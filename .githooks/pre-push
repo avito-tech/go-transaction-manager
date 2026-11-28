@@ -1,0 +1,27 @@
+#!/bin/bash
+set -euo pipefail
+
+LINTER_VERSION_FILE=".golangci-version"
+if [ ! -f "$LINTER_VERSION_FILE" ]; then
+  echo "Error: $LINTER_VERSION_FILE not found. Run 'make init'." >&2
+  exit 1
+fi
+
+EXPECTED_VERSION="$(cat "$LINTER_VERSION_FILE")"
+
+if ! command -v golangci-lint &> /dev/null; then
+  echo "Error: golangci-lint not installed. Run 'make init' to install the correct version." >&2
+  exit 1
+fi
+
+ACTUAL_VERSION="v$(golangci-lint version --short)"
+if [ "$ACTUAL_VERSION" != "$EXPECTED_VERSION" ]; then
+  echo "Error: golangci-lint version mismatch." >&2
+  echo "Expected: $EXPECTED_VERSION" >&2
+  echo "Actual:   $ACTUAL_VERSION" >&2
+  echo "Run 'make init' to install the correct version used by CI." >&2
+  exit 1
+fi
+
+echo "Running lint check..."
+make lint

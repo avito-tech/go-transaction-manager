@@ -151,9 +151,14 @@ jobs:
       - uses: actions/setup-go@v4
         with:
           go-version: "1.26"
+      
+      - name: Read linter version
+        id: lint-version
+        run: echo "version=$(cat .golangci-version)" >> $GITHUB_OUTPUT
+      
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v7
         with:
-          version: v2.12.2
+          version: ${{ steps.lint-version.outputs.version }}
           args: --timeout=3m -v
           working-directory: ${{ matrix.modules }}
