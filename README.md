@@ -180,6 +180,12 @@ func (r *repo) Save(ctx context.Context, u *user) error {
 
 ## Contribution
 
+To set up the repository for local development use `make init`.
+It installs `golangci-lint` (version from `.golangci-version`), `mockgen`, and runs `make go.work.sync`.
+
+Optionally, to enable the pre-push lint hook use `make init-hook` (disable: `make remove-hook`).
+
+
 ### Requirements
 
 - [golangci-lint](https://golangci-lint.run/welcome/install/)

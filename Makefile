@@ -58,3 +58,14 @@ git.tag.create:
 
 git.tag.push:
 	git push origin --tags
+
+init:
+	curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(shell go env GOPATH)/bin $(shell cat .golangci-version)
+	go install github.com/golang/mock/mockgen@v1.6.0
+	$(MAKE) go.work.sync
+
+init-hook:
+	sh/init-hook.sh
+
+remove-hook:
+	sh/remove-hook.sh
